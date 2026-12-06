@@ -111,7 +111,7 @@
     <div class="rule"><span class="e">🎟️</span> الدخول مجاني</div>
     <div class="rule"><span class="e">🏆</span> جايزة ٢٠ جنيه لأول إجابة صح</div>
     <div class="rule"><span class="e">📱</span> الجايزة بتوصل على واتساب</div>
-    <div class="rule"><span class="e">1️⃣</span> إجابة واحدة لكل شخص</div>
+    <div class="rule"><span class="e">1️⃣</span> إجابة واحدة لكل تلفون</div>
   </section>
 
   <a class="cta" href="#enter">شارك في مسابقة الحلقة ←</a>
@@ -159,11 +159,12 @@
   </form>
 
   <section class="card done hidden" id="done">
-    <div class="big">✅</div>
-    <h2>وصلت مشاركتك</h2>
+    <div class="big" id="doneIcon">✅</div>
+    <h2 id="doneTitle">وصلت مشاركتك</h2>
     <p id="doneName" style="color:var(--dim);font-size:14px;margin:6px 0"></p>
-    <p style="color:var(--dim);font-size:14px;margin:6px 0">لو انت أول إجابة صح، هنكلمك على واتساب.</p>
-    <div class="pill">إجابة واحدة لكل شخص</div>
+    <p id="doneAnswer" style="color:#e7ecff;font-size:14px;margin:6px 0"></p>
+    <p id="doneNote" style="color:var(--dim);font-size:14px;margin:6px 0">لو انت أول إجابة صح، هنكلمك على واتساب.</p>
+    <div class="pill">إجابة واحدة لكل تلفون</div>
   </section>
 
   <p class="note">بترسل بياناتك عشان نقدر نوصلك لو كسبت. مفيش حاجة بتظهر لحد تاني.</p>
@@ -180,6 +181,41 @@
   var doneEl = document.getElementById('done');
 
   function showErr(msg){ errEl.textContent = msg; }
+
+  var LABELS = {
+    1: '١) مفيش خطأ، هيطبع ناجح وامتياز',
+    2: '٢) شرط elif عمره ما هيتنفذ، فـ"امتياز" مش هتظهر',
+    3: '٣) هيضرب error لأن مفيش else'
+  };
+  var KEY = 'barmaga_entry_v1';
+
+  function remember(obj){
+    try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch(e){}
+  }
+  function recall(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var v = JSON.parse(raw);
+      return (v && v.phone) ? v : null;
+    } catch(e){ return null; }
+  }
+
+  function showDone(name, phone, answer, again){
+    form.classList.add('hidden');
+    errEl.textContent = '';
+    document.getElementById('doneIcon').textContent = again ? '🖐️' : '✅';
+    document.getElementById('doneTitle').textContent = again ? 'انت جاوبت خلاص' : 'وصلت مشاركتك';
+    document.getElementById('doneName').textContent = name ? (name + (phone ? ' · 0' + phone.slice(2) : '')) : '';
+    var ansEl = document.getElementById('doneAnswer');
+    if (answer && LABELS[answer]) { ansEl.textContent = 'إجابتك: ' + LABELS[answer]; }
+    else { ansEl.textContent = ''; }
+    document.getElementById('doneNote').textContent = again
+      ? 'الرقم ده سجّل إجابة قبل كده، ومسموح بإجابة واحدة لكل تلفون.'
+      : 'لو انت أول إجابة صح، هنكلمك على واتساب.';
+    doneEl.classList.remove('hidden');
+    doneEl.scrollIntoView({behavior:'smooth', block:'center'});
+  }
 
   // رقم واحد لكل تلفون: بنحوّل أي شكل لنفس الصيغة (20 + 10 أرقام)
   function normPhone(raw){
@@ -220,13 +256,16 @@
       body: JSON.stringify({ name: name, whatsapp: phone, answer: parseInt(picked.value, 10) })
     }).then(function(res){
       if (res.status === 201 || res.status === 204) {
-        form.classList.add('hidden');
-        document.getElementById('doneName').textContent = name + ' · 0' + phone.slice(2);
-        doneEl.classList.remove('hidden');
-        doneEl.scrollIntoView({behavior:'smooth', block:'center'});
+        remember({ name: name, phone: phone, answer: parseInt(picked.value, 10), at: new Date().toISOString() });
+        showDone(name, phone, parseInt(picked.value, 10), false);
         return;
       }
-      if (res.status === 409) throw new Error('الرقم ده سجّل إجابة قبل كده. مسموح بإجابة واحدة لكل تلفون.');
+      if (res.status === 409) {
+        var prev = recall();
+        if (!prev || prev.phone !== phone) remember({ name: name, phone: phone, answer: null, at: new Date().toISOString() });
+        showDone(name, phone, (prev && prev.phone === phone) ? prev.answer : null, true);
+        return;
+      }
       return res.text().then(function(){ throw new Error('حصلت مشكلة في الإرسال (' + res.status + '). جرب تاني.'); });
     }).catch(function(e){
       showErr(e && e.message ? e.message : 'حصلت مشكلة في الإرسال. جرب تاني.');
@@ -234,6 +273,10 @@
       btn.textContent = 'ابعت المشاركة';
     });
   });
+
+  // لو جاوب من نفس الجهاز قبل كده: نعرضله حالته بدل الفورم
+  var prevEntry = recall();
+  if (prevEntry) showDone(prevEntry.name, prevEntry.phone, prevEntry.answer, true);
 })();
 </script>
 
