@@ -181,14 +181,16 @@
 
   function showErr(msg){ errEl.textContent = msg; }
 
+  // رقم واحد لكل تلفون: بنحوّل أي شكل لنفس الصيغة (20 + 10 أرقام)
   function normPhone(raw){
     var s = String(raw || '');
     var map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
     s = s.replace(/[٠-٩]/g, function(d){ return map[d]; });
-    s = s.replace(/[^\d+]/g, '');
-    if (s.charAt(0) === '+') s = s.slice(1);
-    if (s.indexOf('0020') === 0) s = s.slice(4);
-    if (s.indexOf('20') === 0 && s.length === 12) s = '0' + s.slice(2);
+    s = s.replace(/\D/g, '');
+    if (s.indexOf('0020') === 0) s = s.slice(2);            // 0020 1xxxxxxxxx
+    if (s.indexOf('20') === 0 && s.length === 12) return s;  // already 20 1xxxxxxxxx
+    if (s.length === 11 && s.indexOf('01') === 0) return '20' + s.slice(1); // 01xxxxxxxxx
+    if (s.length === 10 && s.charAt(0) === '1') return '20' + s;            // 1xxxxxxxxx
     return s;
   }
 
@@ -201,7 +203,7 @@
     var picked = form.querySelector('input[name="answer"]:checked');
 
     if (name.length < 2) { showErr('اكتب اسمك'); document.getElementById('name').focus(); return; }
-    if (!/^01[0125]\d{8}$/.test(phone)) { showErr('رقم الواتساب لازم يكون رقم مصري صحيح (01xxxxxxxxx)'); document.getElementById('wa').focus(); return; }
+    if (!/^201[0125]\d{8}$/.test(phone)) { showErr('رقم الواتساب لازم يكون رقم مصري صحيح (01xxxxxxxxx)'); document.getElementById('wa').focus(); return; }
     if (!picked) { showErr('اختار إجابة من التلاتة'); return; }
 
     btn.disabled = true;
@@ -219,12 +221,12 @@
     }).then(function(res){
       if (res.status === 201 || res.status === 204) {
         form.classList.add('hidden');
-        document.getElementById('doneName').textContent = name + ' · ' + phone;
+        document.getElementById('doneName').textContent = name + ' · 0' + phone.slice(2);
         doneEl.classList.remove('hidden');
         doneEl.scrollIntoView({behavior:'smooth', block:'center'});
         return;
       }
-      if (res.status === 409) throw new Error('الرقم ده متسجل قبل كده. إجابة واحدة لكل شخص.');
+      if (res.status === 409) throw new Error('الرقم ده سجّل إجابة قبل كده. مسموح بإجابة واحدة لكل تلفون.');
       return res.text().then(function(){ throw new Error('حصلت مشكلة في الإرسال (' + res.status + '). جرب تاني.'); });
     }).catch(function(e){
       showErr(e && e.message ? e.message : 'حصلت مشكلة في الإرسال. جرب تاني.');
