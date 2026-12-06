@@ -93,6 +93,10 @@
   #matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
   .poster,main{position:relative;z-index:1}
   @media (prefers-reduced-motion: reduce){ #matrix{opacity:.35} }
+  .qlock{text-align:center;padding:10px 4px 4px}
+  .qbig{font-size:30px;line-height:1}
+  .qlock b{display:block;margin-top:6px;font-size:15px}
+  .qcd{font-variant-numeric:tabular-nums;font-size:24px;font-weight:800;color:var(--gold,#f5c451);letter-spacing:1px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -119,23 +123,31 @@
   <form id="f" novalidate>
     <section class="card" id="enter">
       <h2>السؤال</h2>
-      <p class="hint">السؤال اللي في الفيديو عند الدقيقة ٢٩:٥٧. اختار إجابة واحدة بس.</p>
+      <div id="qbody">
+        <p class="hint">السؤال اللي في الفيديو عند الدقيقة ٢٩:٥٧. اختار إجابة واحدة بس.</p>
 
-      <label class="opt">
-        <input type="radio" name="answer" value="1">
-        <span class="dot"></span>
-        <span class="txt">١) مفيش خطأ، هيطبع ناجح وامتياز</span>
-      </label>
-      <label class="opt">
-        <input type="radio" name="answer" value="2">
-        <span class="dot"></span>
-        <span class="txt">٢) شرط elif عمره ما هيتنفذ، فـ"امتياز" مش هتظهر</span>
-      </label>
-      <label class="opt">
-        <input type="radio" name="answer" value="3">
-        <span class="dot"></span>
-        <span class="txt">٣) هيضرب error لأن مفيش else</span>
-      </label>
+        <label class="opt">
+          <input type="radio" name="answer" value="1">
+          <span class="dot"></span>
+          <span class="txt">١) مفيش خطأ، هيطبع ناجح وامتياز</span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="answer" value="2">
+          <span class="dot"></span>
+          <span class="txt">٢) شرط elif عمره ما هيتنفذ، فـ"امتياز" مش هتظهر</span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="answer" value="3">
+          <span class="dot"></span>
+          <span class="txt">٣) هيضرب error لأن مفيش else</span>
+        </label>
+      </div>
+      <div id="qlock" class="qlock hidden">
+        <div class="qbig">🔒</div>
+        <b>السؤال بيتفتح الساعة ١٠:٣٠</b>
+        <div class="qcd" id="qcd">--:--:--</div>
+        <p class="hint" style="margin:6px 0 0">اكتب اسمك ورقمك دلوقتي، والسؤال هيظهر هنا في معاده.</p>
+      </div>
     </section>
 
     <section class="card">
@@ -181,6 +193,33 @@
   var doneEl = document.getElementById('done');
 
   function showErr(msg){ errEl.textContent = msg; }
+
+  // السؤال والإجابات مبيظهروش قبل ١٠:٣٠ بتوقيت القاهرة (20:30 UTC)
+  var OPEN_AT = Date.parse('2026-12-06T20:30:00Z');
+  var qbody = document.getElementById('qbody');
+  var qlock = document.getElementById('qlock');
+  var qcd = document.getElementById('qcd');
+  var gateTimer = null;
+  function gateUI(){
+    var open = Date.now() >= OPEN_AT;
+    qbody.classList.toggle('hidden', !open);
+    qlock.classList.toggle('hidden', open);
+    if (!open){
+      btn.disabled = true;
+      btn.textContent = 'السؤال لسه مفتحش';
+      var left = OPEN_AT - Date.now();
+      var h = Math.floor(left/3600000), m = Math.floor(left%3600000/60000), sec = Math.floor(left%60000/1000);
+      if (qcd) qcd.textContent = (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+    } else if (btn.textContent === 'السؤال لسه مفتحش') {
+      btn.disabled = false;
+      btn.textContent = 'ابعت المشاركة';
+    }
+    return open;
+  }
+  function startGate(){
+    if (gateUI()) return;
+    gateTimer = setInterval(function(){ if (gateUI() && gateTimer){ clearInterval(gateTimer); gateTimer = null; } }, 1000);
+  }
 
   var LABELS = {
     1: '١) مفيش خطأ، هيطبع ناجح وامتياز',
@@ -234,6 +273,8 @@
     ev.preventDefault();
     showErr('');
 
+    if (!gateUI()) { showErr('السؤال لسه مفتحش، بيظهر الساعة ١٠:٣٠.'); return; }
+
     var name = (document.getElementById('name').value || '').trim();
     var phone = normPhone(document.getElementById('wa').value);
     var picked = form.querySelector('input[name="answer"]:checked');
@@ -273,6 +314,8 @@
       btn.textContent = 'ابعت المشاركة';
     });
   });
+
+  startGate();
 
   // لو جاوب من نفس الجهاز قبل كده: نعرضله حالته بدل الفورم
   var prevEntry = recall();
