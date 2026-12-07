@@ -96,7 +96,7 @@
   var SUPABASE_KEY = 'sb_publishable_3okM1ch1JHBpsKQvcvmyfg_17QofuZS';
   // مفيش أي كلمة سر أو إجابة صح متخزنة في الصفحة دي.
   // كلمة السر اللي بتتكتب هي اللي بتتبعت للسيرفر، والسيرفر هو اللي بيقرر.
-  var CORRECT = 2;
+  var CORRECT = 6;
 
   var gate = document.getElementById('gate');
   var list = document.getElementById('list');
@@ -126,9 +126,12 @@
   }
 
   var LABELS = {
-    1: '١) مفيش خطأ، هيطبع ناجح وامتياز',
-    2: '٢) شرط elif عمره ما هيتنفذ، فـ"امتياز" مش هتظهر',
-    3: '٣) هيضرب error لأن مفيش else'
+    1: 'أ) سطر ٢: لازم total = 1',
+    2: 'ب) سطر ٤: لازم total = p + 1',
+    3: 'ج) سطر ٣: لازم for p in range(prices)',
+    4: 'د) سطر ٥: لازم print(prices)',
+    5: 'هـ) مفيش خطأ، الكود شغال صح',
+    6: 'و) غير ذلك'
   };
   function fmtTime(iso){
     try{

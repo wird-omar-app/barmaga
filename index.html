@@ -97,6 +97,21 @@
   .qbig{font-size:30px;line-height:1}
   .qlock b{display:block;margin-top:6px;font-size:15px}
   .qcd{font-variant-numeric:tabular-nums;font-size:24px;font-weight:800;color:var(--gold,#f5c451);letter-spacing:1px;margin-top:4px}
+
+  /* ---- question code block ---- */
+  .code{direction:ltr;text-align:left;background:rgba(255,255,255,.05);border:1px solid var(--line);
+    border-radius:14px;padding:12px 14px;margin:2px 0 14px;overflow-x:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace}
+  .code .cl{display:flex;gap:12px;align-items:baseline;line-height:1.95}
+  .code .ln{flex:0 0 auto;min-width:12px;text-align:right;color:rgba(169,180,201,.75);font-size:12.5px;
+    user-select:none;-webkit-user-select:none}
+  .code code{font:inherit;font-size:13.5px;color:#e9eefc;white-space:pre}
+  .opt .txt bdi{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;
+    direction:ltr;unicode-bidi:isolate;font-size:.92em;color:#e9eefc}
+  .reason{color:#dbe6ff;font-size:13px;line-height:1.9;background:rgba(255,255,255,.05);
+    border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:10px 0 0;text-align:right}
+  .reason bdi{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;
+    direction:ltr;unicode-bidi:isolate;font-size:.95em;color:#fff0b8}
 </style>
 </head>
 <body>
@@ -124,22 +139,45 @@
     <section class="card" id="enter">
       <h2>السؤال</h2>
       <div id="qbody">
-        <p class="hint">السؤال اللي في الفيديو عند الدقيقة ٢٩:٥٧. اختار إجابة واحدة بس.</p>
+        <p class="hint">السؤال اللي بيتعرض في اللايف والفيديو. اختار إجابة واحدة بس.</p>
+
+        <div class="code" dir="ltr">
+          <div class="cl"><span class="ln">1</span><code>prices = [10, 20, 30]</code></div>
+          <div class="cl"><span class="ln">2</span><code>total = 0</code></div>
+          <div class="cl"><span class="ln">3</span><code>for p in prices:</code></div>
+          <div class="cl"><span class="ln">4</span><code>    total = p</code></div>
+          <div class="cl"><span class="ln">5</span><code>print(total)</code></div>
+        </div>
 
         <label class="opt">
           <input type="radio" name="answer" value="1">
           <span class="dot"></span>
-          <span class="txt">١) مفيش خطأ، هيطبع ناجح وامتياز</span>
+          <span class="txt">أ) سطر ٢: لازم <bdi>total = 1</bdi></span>
         </label>
         <label class="opt">
           <input type="radio" name="answer" value="2">
           <span class="dot"></span>
-          <span class="txt">٢) شرط elif عمره ما هيتنفذ، فـ"امتياز" مش هتظهر</span>
+          <span class="txt">ب) سطر ٤: لازم <bdi>total = p + 1</bdi></span>
         </label>
         <label class="opt">
           <input type="radio" name="answer" value="3">
           <span class="dot"></span>
-          <span class="txt">٣) هيضرب error لأن مفيش else</span>
+          <span class="txt">ج) سطر ٣: لازم <bdi>for p in range(prices)</bdi></span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="answer" value="4">
+          <span class="dot"></span>
+          <span class="txt">د) سطر ٥: لازم <bdi>print(prices)</bdi></span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="answer" value="5">
+          <span class="dot"></span>
+          <span class="txt">هـ) مفيش خطأ، الكود شغال صح</span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="answer" value="6">
+          <span class="dot"></span>
+          <span class="txt">و) غير ذلك</span>
         </label>
       </div>
       <div id="qlock" class="qlock hidden">
@@ -175,6 +213,7 @@
     <h2 id="doneTitle">وصلت مشاركتك</h2>
     <p id="doneName" style="color:var(--dim);font-size:14px;margin:6px 0"></p>
     <p id="doneAnswer" style="color:#e7ecff;font-size:14px;margin:6px 0"></p>
+    <p id="doneReason" class="reason hidden">الخطأ في سطر ٤، المفروض <bdi>total = total + p</bdi>. الكود بيطبع 30 بدل 60، ومش بيطلع أي إيرور.</p>
     <p id="doneNote" style="color:var(--dim);font-size:14px;margin:6px 0">لو انت أول إجابة صح، هنكلمك على واتساب.</p>
     <div class="pill">إجابة واحدة لكل تلفون</div>
   </section>
@@ -222,9 +261,12 @@
   }
 
   var LABELS = {
-    1: '١) مفيش خطأ، هيطبع ناجح وامتياز',
-    2: '٢) شرط elif عمره ما هيتنفذ، فـ"امتياز" مش هتظهر',
-    3: '٣) هيضرب error لأن مفيش else'
+    1: 'أ) سطر ٢: لازم total = 1',
+    2: 'ب) سطر ٤: لازم total = p + 1',
+    3: 'ج) سطر ٣: لازم for p in range(prices)',
+    4: 'د) سطر ٥: لازم print(prices)',
+    5: 'هـ) مفيش خطأ، الكود شغال صح',
+    6: 'و) غير ذلك'
   };
   var KEY = 'barmaga_entry_v1';
 
@@ -249,6 +291,8 @@
     var ansEl = document.getElementById('doneAnswer');
     if (answer && LABELS[answer]) { ansEl.textContent = 'إجابتك: ' + LABELS[answer]; }
     else { ansEl.textContent = ''; }
+    var rsnEl = document.getElementById('doneReason');
+    if (rsnEl) rsnEl.classList.toggle('hidden', !(answer && LABELS[answer]));
     document.getElementById('doneNote').textContent = again
       ? 'الرقم ده سجّل إجابة قبل كده، ومسموح بإجابة واحدة لكل تلفون.'
       : 'لو انت أول إجابة صح، هنكلمك على واتساب.';
@@ -281,7 +325,7 @@
 
     if (name.length < 2) { showErr('اكتب اسمك'); document.getElementById('name').focus(); return; }
     if (!/^201[0125]\d{8}$/.test(phone)) { showErr('رقم الواتساب لازم يكون رقم مصري صحيح (01xxxxxxxxx)'); document.getElementById('wa').focus(); return; }
-    if (!picked) { showErr('اختار إجابة من التلاتة'); return; }
+    if (!picked) { showErr('اختار إجابة من الستة'); return; }
 
     btn.disabled = true;
     btn.textContent = 'بنبعت...';

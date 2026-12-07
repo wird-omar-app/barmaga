@@ -52,6 +52,11 @@
   .lock h2{font-size:18px;margin:0 0 6px;font-weight:800}
   .lock p{margin:4px 0;color:#dbe6ff;font-size:14px}
   .lock .cd{font-size:22px;font-weight:800;color:#f5c451;margin-top:8px;direction:ltr}
+
+  .key{background:rgba(34,197,94,.09);border:1px solid rgba(34,197,94,.45);border-radius:16px;padding:12px 13px;margin:0 0 10px}
+  .key b{display:block;font-size:14px;color:#d6ffe6;margin-bottom:4px}
+  .key span{display:block;font-size:12.5px;color:#cfead9;line-height:1.85}
+  .key bdi{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.95em}
 </style>
 </head>
 <body>
@@ -75,10 +80,14 @@
   <section id="list" class="hidden">
     <div class="stats">
       <div class="stat"><b id="cAll">0</b><span>مشاركة</span></div>
-      <div class="stat"><b id="cTwo">0</b><span>اختاروا ٢</span></div>
+      <div class="stat"><b id="cTwo">0</b><span>اختاروا و</span></div>
     </div>
     <div class="row" style="margin-bottom:12px">
       <button id="reload" type="button">تحديث</button>
+    </div>
+    <div class="key">
+      <b>الإجابة الصح: و) غير ذلك</b>
+      <span>الخطأ في سطر ٤، المفروض <bdi>total = total + p</bdi>. الكود بيطبع 30 بدل 60، ومش بيطلع أي إيرور.</span>
     </div>
     <div id="items"></div>
     <p class="foot">اللي عليه إطار دهبي هو أول إجابة صح (الأقدم زمنيًا).<br>الوقت من ساعة السيرفر (Supabase)، مش من الموبايل.</p>
@@ -96,6 +105,9 @@
   var passEl = document.getElementById('pass');
   var lockEl = document.getElementById('lock');
   var current = '';
+  // رقم الإجابة الصح: 6 = و) غير ذلك
+  var CORRECT = 6;
+  var LETTERS = {1:'أ',2:'ب',3:'ج',4:'د',5:'هـ',6:'و'};
 
   // النتايج بتفتح ١٠:٣٠ بالظبط بتوقيت القاهرة (20:30 UTC)
   var OPEN_AT = Date.parse('2026-12-06T20:30:00Z');
@@ -129,7 +141,7 @@
   function render(rows){
     rows = rows.slice().sort(function(a,b){ return new Date(a.created_at) - new Date(b.created_at); });
     document.getElementById('cAll').textContent = rows.length;
-    var twos = rows.filter(function(r){ return r.answer === 2; });
+    var twos = rows.filter(function(r){ return r.answer === CORRECT; });
     document.getElementById('cTwo').textContent = twos.length;
     var firstId = null;
     if (twos.length){
@@ -139,12 +151,12 @@
     itemsEl.innerHTML = '';
     rows.forEach(function(r){
       var d = document.createElement('div');
-      d.className = 'item' + (r.answer === 2 ? ' correct' : '') + (r.id === firstId ? ' first' : '');
+      d.className = 'item' + (r.answer === CORRECT ? ' correct' : '') + (r.id === firstId ? ' first' : '');
       var top = document.createElement('div'); top.className = 'top';
       var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = r.name;
       if (r.id === firstId){ var b = document.createElement('span'); b.className='badge'; b.textContent='أول إجابة صح'; nm.appendChild(b); }
-      var ans = document.createElement('div'); ans.className = 'ans' + (r.answer === 2 ? ' ok' : '');
-      ans.textContent = 'إجابة ' + (r.answer === 1 ? '١' : r.answer === 2 ? '٢' : '٣');
+      var ans = document.createElement('div'); ans.className = 'ans' + (r.answer === CORRECT ? ' ok' : '');
+      ans.textContent = 'إجابة ' + (LETTERS[r.answer] || r.answer);
       top.appendChild(nm); top.appendChild(ans); d.appendChild(top);
 
       var mid = document.createElement('div'); mid.className='mid';
