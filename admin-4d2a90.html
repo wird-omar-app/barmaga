@@ -94,9 +94,9 @@
 (function(){
   var SUPABASE_URL = 'https://qvsyozhqpjgipdcqisux.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_3okM1ch1JHBpsKQvcvmyfg_17QofuZS';
-  var ADMIN_PASS = 'omar-admin-7k2p';       // كلمة سر اللوحة
-  var DATA_PASS  = 'omar-x7q4m9';           // كلمة سر قراءة البيانات (نفس صفحة النتايج)
-  var CORRECT = 2;                          // الإجابة الصح = ٢
+  // مفيش أي كلمة سر أو إجابة صح متخزنة في الصفحة دي.
+  // كلمة السر اللي بتتكتب هي اللي بتتبعت للسيرفر، والسيرفر هو اللي بيقرر.
+  var CORRECT = 2;
 
   var gate = document.getElementById('gate');
   var list = document.getElementById('list');
@@ -104,7 +104,7 @@
   var errEl = document.getElementById('err');
   var itemsEl = document.getElementById('items');
   var passEl = document.getElementById('pass');
-  var authed = false;
+  var current = '';
 
   // مفيش أي حاجة بتظهر قبل ١٠:٣٠ بتوقيت القاهرة (20:30 UTC) — حتى بكلمة السر
   var OPEN_AT = Date.parse('2026-12-06T20:30:00Z');
@@ -113,9 +113,9 @@
   function tickLock(){
     var left = OPEN_AT - Date.now();
     if (left <= 0){ location.reload(); return; }
-    var h = Math.floor(left/3600000), m = Math.floor(left%3600000/60000), s = Math.floor(left%60000/1000);
+    var h = Math.floor(left/3600000), m = Math.floor(left%3600000/60000), sec = Math.floor(left%60000/1000);
     var el = document.getElementById('cd');
-    if (el) el.textContent = (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    if (el) el.textContent = (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
   }
   function showLock(){
     gate.classList.add('hidden');
@@ -146,11 +146,11 @@
     document.getElementById('cAll').textContent = rows.length;
     var oks = rows.filter(function(r){ return r.answer === CORRECT; });
     document.getElementById('cOk').textContent = oks.length;
-    var win = oks.length ? oks[0] : null;   // مرتبين من الأقدم، فأول واحدة صح = الكسبان
+    var win = oks.length ? oks[0] : null;
     document.getElementById('cWin').textContent = win ? fmtTime(win.created_at).split('،').pop().trim() : '—';
-    document.getElementById('winNote').textContent = win
-      ? ('الكسبان: ' + win.name + ' — ' + fmtTime(win.created_at))
-      : 'لسه مفيش إجابة صح.';
+    document.getElementById('winNote').textContent = rows.length
+      ? (win ? ('الكسبان: ' + win.name + ' — ' + fmtTime(win.created_at)) : 'لسه مفيش إجابة صح.')
+      : 'مفيش مشاركات مسجّلة. لو متأكد إن فيه مشاركات، يبقى كلمة السر غلط.';
 
     itemsEl.innerHTML = '';
     rows.forEach(function(r){
@@ -181,18 +181,19 @@
     });
   }
 
-  function load(){
+  function load(pass){
     errEl.textContent = '';
     if (!gateOpen(Date.now())) { showLock(); return; }
     fetch(SUPABASE_URL + '/rest/v1/rpc/premiere_results', {
       method:'POST',
       headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
-      body: JSON.stringify({p_pass: DATA_PASS})
+      body: JSON.stringify({p_pass: pass})
     }).then(function(res){
       if (!res.ok) throw new Error('مشكلة في الاتصال (' + res.status + ')');
       return res.json();
     }).then(function(rows){
       if (!Array.isArray(rows)) throw new Error('مشكلة في الاتصال');
+      current = pass;
       gate.classList.add('hidden');
       list.classList.remove('hidden');
       render(rows);
@@ -203,15 +204,13 @@
     if (!gateOpen(Date.now())) { showLock(); return; }
     var p = (passEl.value || '').trim();
     if (!p){ errEl.textContent = 'اكتب كلمة السر'; return; }
-    if (p !== ADMIN_PASS){ errEl.textContent = 'كلمة السر غلط'; return; }
-    authed = true;
-    load();
+    load(p);
   }
 
   if (!gateOpen(Date.now())) showLock();
   document.getElementById('go').addEventListener('click', open);
   passEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') open(); });
-  document.getElementById('reload').addEventListener('click', function(){ if (authed) load(); });
+  document.getElementById('reload').addEventListener('click', function(){ if (current) load(current); });
 })();
 </script>
 </body>
