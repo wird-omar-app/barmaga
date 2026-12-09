@@ -64,7 +64,7 @@
   <section class="gate lock hidden" id="lock">
     <div class="big">🔒</div>
     <h2>الأسئلة والإجابات لسه مقفولة</h2>
-    <p class="sub" style="margin:4px 0 0">بتفتح الساعة ١٠:٣٠ بالظبط، مع ظهور السؤال في اللايف.</p>
+    <p class="sub" style="margin:4px 0 0">بتفتح الساعة ٩ بالليل بالظبط، مع ظهور السؤال في اللايف.</p>
     <div class="cd" id="cd">--:--:--</div>
   </section>
 
@@ -106,8 +106,8 @@
   var passEl = document.getElementById('pass');
   var current = '';
 
-  // مفيش أي حاجة بتظهر قبل ١٠:٣٠ بتوقيت القاهرة (20:30 UTC) — حتى بكلمة السر
-  var OPEN_AT = Date.parse('2026-12-06T20:30:00Z');
+  // مفيش أي حاجة بتظهر قبل ٩ بالليل بتوقيت القاهرة (19:00 UTC) — حتى بكلمة السر
+  var OPEN_AT = Date.parse('2026-12-11T19:00:00Z');
   function gateOpen(nowMs){ return nowMs >= OPEN_AT; }
 
   function tickLock(){

@@ -182,7 +182,7 @@
       </div>
       <div id="qlock" class="qlock hidden">
         <div class="qbig">🔒</div>
-        <b>السؤال بيتفتح الساعة ١٠:٣٠</b>
+        <b>السؤال بيتفتح الساعة ٩ بالليل</b>
         <div class="qcd" id="qcd">--:--:--</div>
         <p class="hint" style="margin:6px 0 0">اكتب اسمك ورقمك دلوقتي، والسؤال هيظهر هنا في معاده.</p>
       </div>
@@ -233,8 +233,8 @@
 
   function showErr(msg){ errEl.textContent = msg; }
 
-  // السؤال والإجابات مبيظهروش قبل ١٠:٣٠ بتوقيت القاهرة (20:30 UTC)
-  var OPEN_AT = Date.parse('2026-12-06T20:30:00Z');
+  // السؤال والإجابات مبيظهروش قبل ٩ بالليل بتوقيت القاهرة (19:00 UTC)
+  var OPEN_AT = Date.parse('2026-12-11T19:00:00Z');
   var qbody = document.getElementById('qbody');
   var qlock = document.getElementById('qlock');
   var qcd = document.getElementById('qcd');
@@ -317,7 +317,7 @@
     ev.preventDefault();
     showErr('');
 
-    if (!gateUI()) { showErr('السؤال لسه مفتحش، بيظهر الساعة ١٠:٣٠.'); return; }
+    if (!gateUI()) { showErr('السؤال لسه مفتحش، بيظهر الساعة ٩ بالليل.'); return; }
 
     var name = (document.getElementById('name').value || '').trim();
     var phone = normPhone(document.getElementById('wa').value);

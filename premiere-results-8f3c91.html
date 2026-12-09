@@ -67,7 +67,7 @@
   <section class="lock hidden" id="lock">
     <div class="big">🔒</div>
     <h2>النتايج لسه مقفولة</h2>
-    <p>النتايج بتفتح الساعة ١٠:٣٠ بالظبط، لحظة ما السؤال يوصل للايف.</p>
+    <p>النتايج بتفتح الساعة ٩ بالليل بالظبط، لحظة ما السؤال يوصل للايف.</p>
     <p>لو انت مستعجل، استنى المعاد وبس.</p>
     <div class="cd" id="cd">--:--:--</div>
   </section>
@@ -109,8 +109,8 @@
   var CORRECT = 6;
   var LETTERS = {1:'أ',2:'ب',3:'ج',4:'د',5:'هـ',6:'و'};
 
-  // النتايج بتفتح ١٠:٣٠ بالظبط بتوقيت القاهرة (20:30 UTC)
-  var OPEN_AT = Date.parse('2026-12-06T20:30:00Z');
+  // النتايج بتفتح الساعة ٩ بالليل بالظبط بتوقيت القاهرة (19:00 UTC)
+  var OPEN_AT = Date.parse('2026-12-11T19:00:00Z');
   function gateOpen(nowMs){ return nowMs >= OPEN_AT; }
   function tickLock(){
     var left = OPEN_AT - Date.now();
