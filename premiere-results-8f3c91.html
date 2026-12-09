@@ -86,8 +86,7 @@
       <button id="reload" type="button">تحديث</button>
     </div>
     <div class="key">
-      <b>الإجابة الصح: و) غير ذلك</b>
-      <span>الخطأ في سطر ٤، المفروض <bdi>total = total + p</bdi>. الكود بيطبع 30 بدل 60، ومش بيطلع أي إيرور.</span>
+      <b>الإجابة الصح: <span id="keyAns">—</span></b>
     </div>
     <div id="items"></div>
     <p class="foot">اللي عليه إطار دهبي هو أول إجابة صح (الأقدم زمنيًا).<br>الوقت من ساعة السيرفر (Supabase)، مش من الموبايل.</p>
@@ -105,8 +104,7 @@
   var passEl = document.getElementById('pass');
   var lockEl = document.getElementById('lock');
   var current = '';
-  // رقم الإجابة الصح: 6 = و) غير ذلك
-  var CORRECT = 6;
+  // الإجابة الصح والتصحيح بييجوا من السيرفر بكلمة السر، مش متخزنين في الصفحة
   var LETTERS = {1:'أ',2:'ب',3:'ج',4:'د',5:'هـ',6:'و'};
 
   // النتايج بتفتح الساعة ٩ بالليل بالظبط بتوقيت القاهرة (19:00 UTC)
@@ -141,7 +139,8 @@
   function render(rows){
     rows = rows.slice().sort(function(a,b){ return new Date(a.created_at) - new Date(b.created_at); });
     document.getElementById('cAll').textContent = rows.length;
-    var twos = rows.filter(function(r){ return r.answer === CORRECT; });
+    if (rows.length && rows[0].correct_text) document.getElementById('keyAns').textContent = rows[0].correct_text;
+    var twos = rows.filter(function(r){ return r.is_correct === true; });
     document.getElementById('cTwo').textContent = twos.length;
     var firstId = null;
     if (twos.length){
@@ -151,11 +150,11 @@
     itemsEl.innerHTML = '';
     rows.forEach(function(r){
       var d = document.createElement('div');
-      d.className = 'item' + (r.answer === CORRECT ? ' correct' : '') + (r.id === firstId ? ' first' : '');
+      d.className = 'item' + (r.is_correct === true ? ' correct' : '') + (r.id === firstId ? ' first' : '');
       var top = document.createElement('div'); top.className = 'top';
       var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = r.name;
       if (r.id === firstId){ var b = document.createElement('span'); b.className='badge'; b.textContent='أول إجابة صح'; nm.appendChild(b); }
-      var ans = document.createElement('div'); ans.className = 'ans' + (r.answer === CORRECT ? ' ok' : '');
+      var ans = document.createElement('div'); ans.className = 'ans' + (r.is_correct === true ? ' ok' : '');
       ans.textContent = 'إجابة ' + (LETTERS[r.answer] || r.answer);
       top.appendChild(nm); top.appendChild(ans); d.appendChild(top);
 
@@ -187,16 +186,23 @@
   function load(pass){
     errEl.textContent = '';
     if (!gateOpen(Date.now())) { showLock(); return; }
-    fetch(SUPABASE_URL + '/rest/v1/rpc/premiere_results', {
-      method:'POST',
-      headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
-      body: JSON.stringify({p_pass: pass})
+    var H = {'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'};
+    fetch(SUPABASE_URL + '/rest/v1/rpc/premiere_answer', {
+      method:'POST', headers:H, body: JSON.stringify({p_pass: pass})
+    }).then(function(res){
+      if (!res.ok) throw new Error('مشكلة في الاتصال (' + res.status + ')');
+      return res.json();
+    }).then(function(ans){
+      if (!ans) throw new Error('كلمة السر غلط');
+      document.getElementById('keyAns').textContent = ans;
+      return fetch(SUPABASE_URL + '/rest/v1/rpc/premiere_results', {
+        method:'POST', headers:H, body: JSON.stringify({p_pass: pass})
+      });
     }).then(function(res){
       if (!res.ok) throw new Error('مشكلة في الاتصال (' + res.status + ')');
       return res.json();
     }).then(function(rows){
       if (!Array.isArray(rows)) throw new Error('مشكلة في الاتصال');
-      if (rows.length === 0 && !current) throw new Error('كلمة السر غلط');
       current = pass;
       gate.classList.add('hidden');
       list.classList.remove('hidden');

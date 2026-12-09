@@ -213,7 +213,6 @@
     <h2 id="doneTitle">وصلت مشاركتك</h2>
     <p id="doneName" style="color:var(--dim);font-size:14px;margin:6px 0"></p>
     <p id="doneAnswer" style="color:#e7ecff;font-size:14px;margin:6px 0"></p>
-    <p id="doneReason" class="reason hidden">الخطأ في سطر ٤، المفروض <bdi>total = total + p</bdi>. الكود بيطبع 30 بدل 60، ومش بيطلع أي إيرور.</p>
     <p id="doneNote" style="color:var(--dim);font-size:14px;margin:6px 0">لو انت أول إجابة صح، هنكلمك على واتساب.</p>
     <div class="pill">إجابة واحدة لكل تلفون</div>
   </section>
@@ -291,8 +290,6 @@
     var ansEl = document.getElementById('doneAnswer');
     if (answer && LABELS[answer]) { ansEl.textContent = 'إجابتك: ' + LABELS[answer]; }
     else { ansEl.textContent = ''; }
-    var rsnEl = document.getElementById('doneReason');
-    if (rsnEl) rsnEl.classList.toggle('hidden', !(answer && LABELS[answer]));
     document.getElementById('doneNote').textContent = again
       ? 'الرقم ده سجّل إجابة قبل كده، ومسموح بإجابة واحدة لكل تلفون.'
       : 'لو انت أول إجابة صح، هنكلمك على واتساب.';

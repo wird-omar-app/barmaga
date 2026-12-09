@@ -96,7 +96,6 @@
   var SUPABASE_KEY = 'sb_publishable_3okM1ch1JHBpsKQvcvmyfg_17QofuZS';
   // مفيش أي كلمة سر أو إجابة صح متخزنة في الصفحة دي.
   // كلمة السر اللي بتتكتب هي اللي بتتبعت للسيرفر، والسيرفر هو اللي بيقرر.
-  var CORRECT = 6;
 
   var gate = document.getElementById('gate');
   var list = document.getElementById('list');
@@ -147,7 +146,7 @@
   function render(rows){
     rows = rows.slice().sort(function(a,b){ return new Date(a.created_at) - new Date(b.created_at); });
     document.getElementById('cAll').textContent = rows.length;
-    var oks = rows.filter(function(r){ return r.answer === CORRECT; });
+    var oks = rows.filter(function(r){ return r.is_correct === true; });
     document.getElementById('cOk').textContent = oks.length;
     var win = oks.length ? oks[0] : null;
     document.getElementById('cWin').textContent = win ? fmtTime(win.created_at).split('،').pop().trim() : '—';
@@ -157,7 +156,7 @@
 
     itemsEl.innerHTML = '';
     rows.forEach(function(r){
-      var ok = r.answer === CORRECT;
+      var ok = r.is_correct === true;
       var d = document.createElement('div');
       d.className = 'item' + (ok ? ' ok' : '') + (win && r.id === win.id ? ' win' : '');
 
