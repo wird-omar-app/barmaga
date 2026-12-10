@@ -321,8 +321,9 @@
   // رقم واحد لكل تلفون: بنحوّل أي شكل لنفس الصيغة (20 + 10 أرقام)
   function normPhone(raw){
     var s = String(raw || '');
-    var map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
-    s = s.replace(/[٠-٩]/g, function(d){ return map[d]; });
+    var map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
+               '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+    s = s.replace(/[٠-٩۰-۹]/g, function(d){ return map[d]; });
     s = s.replace(/\D/g, '');
     if (s.indexOf('0020') === 0) s = s.slice(2);            // 0020 1xxxxxxxxx
     if (s.indexOf('20') === 0 && s.length === 12) return s;  // already 20 1xxxxxxxxx
@@ -363,8 +364,16 @@
     }).then(function(res){
       sending = false;
       if (res.status === 201 || res.status === 204) {
-        remember({ name: name, phone: phone, answer: parseInt(picked.value, 10), at: new Date().toISOString() });
-        showDone(name, phone, parseInt(picked.value, 10), false);
+        /* الإرسال نجح خلاص. بعض متصفحات الانبوكس بترمي على localStorage أو على
+           scrollIntoView بعد النجاح، وكانت بتعرض رسالة إنجليزي وتخلي الطالب يبعت
+           تاني وياخد 409 وهو مسجل أصلاً. بنقفل الفورم ونعرض التأكيد بأي طريقة. */
+        try {
+          remember({ name: name, phone: phone, answer: parseInt(picked.value, 10), at: new Date().toISOString() });
+          showDone(name, phone, parseInt(picked.value, 10), false);
+        } catch (e) {
+          try { form.classList.add('hidden'); } catch (e2) {}
+          try { doneEl.classList.remove('hidden'); } catch (e3) {}
+        }
         return;
       }
       if (res.status === 409) {
