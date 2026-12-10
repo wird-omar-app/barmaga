@@ -64,7 +64,7 @@
   <section class="gate lock hidden" id="lock">
     <div class="big">🔒</div>
     <h2>الأسئلة والإجابات لسه مقفولة</h2>
-    <p class="sub" style="margin:4px 0 0">بتفتح الساعة ٩ بالليل بالظبط، مع ظهور السؤال في اللايف.</p>
+    <p class="sub" style="margin:4px 0 0">بتفتح الساعة ٩ بالليل بالظبط، والمشاركات بتقفل الساعة ١٠:٣٠ بالليل.</p>
     <div class="cd" id="cd">--:--:--</div>
   </section>
 
@@ -83,6 +83,7 @@
       <div class="stat"><b id="cWin">—</b><span>أول إجابة صح</span></div>
     </div>
     <p class="sub" id="winNote" style="margin:0 0 10px"></p>
+    <p class="sub hidden" id="closedNote" style="margin:0 0 10px">المشاركات قفلت الساعة ١٠:٣٠ بالليل.</p>
     <div id="items"></div>
     <div class="row"><button class="ghost" id="reload" type="button">حدّث</button></div>
   </section>
@@ -107,7 +108,13 @@
 
   // مفيش أي حاجة بتظهر قبل ٩ بالليل بتوقيت القاهرة (19:00 UTC) — حتى بكلمة السر
   var OPEN_AT = Date.parse('2026-12-11T19:00:00Z');
+  var CLOSE_AT = Date.parse('2026-12-11T20:30:00Z');
   function gateOpen(nowMs){ return nowMs >= OPEN_AT; }
+  function gateClosed(nowMs){ return nowMs >= CLOSE_AT; }
+  function showClosedNote(){
+    var el = document.getElementById('closedNote');
+    if (el && gateClosed(Date.now())) el.classList.remove('hidden');
+  }
 
   function tickLock(){
     var left = OPEN_AT - Date.now();
@@ -181,6 +188,7 @@
 
       itemsEl.appendChild(d);
     });
+    showClosedNote();
   }
 
   function load(pass){
