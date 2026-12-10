@@ -182,9 +182,14 @@
       </div>
       <div id="qlock" class="qlock hidden">
         <div class="qbig">🔒</div>
-        <b>السؤال بيتفتح الساعة ٩ بالليل</b>
+        <b>السؤال بيتفتح الساعة ٩ بالليل، والمشاركات بتقفل الساعة ١٠:٣٠ بالليل</b>
         <div class="qcd" id="qcd">--:--:--</div>
         <p class="hint" style="margin:6px 0 0">اكتب اسمك ورقمك دلوقتي، والسؤال هيظهر هنا في معاده.</p>
+      </div>
+      <div id="qclosed" class="qlock hidden">
+        <div class="qbig">⏰</div>
+        <b>المشاركات قفلت الساعة ١٠:٣٠ بالليل</b>
+        <p class="hint" style="margin:6px 0 0">شكرًا لكل اللي شارك. أول إجابة صح هنعلنها على القناة، وهنكلم الكسبان على واتساب.</p>
       </div>
     </section>
 
@@ -232,31 +237,46 @@
 
   function showErr(msg){ errEl.textContent = msg; }
 
-  // السؤال والإجابات مبيظهروش قبل ٩ بالليل بتوقيت القاهرة (19:00 UTC)
+  // السؤال بيتفتح الساعة ٩ بالليل بتوقيت القاهرة (19:00 UTC) ويقفل الساعة ١٠:٣٠ بالليل (20:30 UTC)
   var OPEN_AT = Date.parse('2026-12-11T19:00:00Z');
+  var CLOSE_AT = Date.parse('2026-12-11T20:30:00Z');
   var qbody = document.getElementById('qbody');
   var qlock = document.getElementById('qlock');
+  var qclosed = document.getElementById('qclosed');
   var qcd = document.getElementById('qcd');
   var gateTimer = null;
+  var sending = false;
+
+  function gateState(nowMs){
+    if (nowMs < OPEN_AT) return 'before';
+    if (nowMs < CLOSE_AT) return 'open';
+    return 'closed';
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
   function gateUI(){
-    var open = Date.now() >= OPEN_AT;
-    qbody.classList.toggle('hidden', !open);
-    qlock.classList.toggle('hidden', open);
-    if (!open){
+    var st = gateState(Date.now());
+    qbody.classList.toggle('hidden', st === 'before');
+    qlock.classList.toggle('hidden', st !== 'before');
+    if (qclosed) qclosed.classList.toggle('hidden', st !== 'closed');
+    if (st === 'before'){
+      if (!sending){ btn.disabled = true; btn.textContent = 'السؤال لسه مفتحش'; }
+      var left = Math.max(0, OPEN_AT - Date.now());
+      if (qcd) qcd.textContent = pad2(Math.floor(left/3600000)) + ':' + pad2(Math.floor(left%3600000/60000)) + ':' + pad2(Math.floor(left%60000/1000));
+    } else if (st === 'open'){
+      if (!sending && btn.disabled){ btn.disabled = false; btn.textContent = 'ابعت المشاركة'; }
+    } else if (!sending){
       btn.disabled = true;
-      btn.textContent = 'السؤال لسه مفتحش';
-      var left = OPEN_AT - Date.now();
-      var h = Math.floor(left/3600000), m = Math.floor(left%3600000/60000), sec = Math.floor(left%60000/1000);
-      if (qcd) qcd.textContent = (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
-    } else if (btn.textContent === 'السؤال لسه مفتحش') {
-      btn.disabled = false;
-      btn.textContent = 'ابعت المشاركة';
+      btn.textContent = 'المشاركات قفلت';
     }
-    return open;
+    return st;
   }
   function startGate(){
-    if (gateUI()) return;
-    gateTimer = setInterval(function(){ if (gateUI() && gateTimer){ clearInterval(gateTimer); gateTimer = null; } }, 1000);
+    gateUI();
+    if (gateTimer) return;
+    gateTimer = setInterval(function(){
+      if (gateUI() === 'closed' && gateTimer){ clearInterval(gateTimer); gateTimer = null; }
+    }, 1000);
   }
 
   var LABELS = {
@@ -314,7 +334,9 @@
     ev.preventDefault();
     showErr('');
 
-    if (!gateUI()) { showErr('السؤال لسه مفتحش، بيظهر الساعة ٩ بالليل.'); return; }
+    var st = gateUI();
+    if (st === 'before') { showErr('السؤال لسه مفتحش، بيظهر الساعة ٩ بالليل.'); return; }
+    if (st === 'closed') { showErr('المشاركات قفلت الساعة ١٠:٣٠ بالليل.'); return; }
 
     var name = (document.getElementById('name').value || '').trim();
     var phone = normPhone(document.getElementById('wa').value);
@@ -324,6 +346,7 @@
     if (!/^201[0125]\d{8}$/.test(phone)) { showErr('رقم الواتساب لازم يكون رقم مصري صحيح (01xxxxxxxxx)'); document.getElementById('wa').focus(); return; }
     if (!picked) { showErr('اختار إجابة من الستة'); return; }
 
+    sending = true;
     btn.disabled = true;
     btn.textContent = 'بنبعت...';
 
@@ -337,6 +360,7 @@
       },
       body: JSON.stringify({ name: name, whatsapp: phone, answer: parseInt(picked.value, 10) })
     }).then(function(res){
+      sending = false;
       if (res.status === 201 || res.status === 204) {
         remember({ name: name, phone: phone, answer: parseInt(picked.value, 10), at: new Date().toISOString() });
         showDone(name, phone, parseInt(picked.value, 10), false);
@@ -350,9 +374,9 @@
       }
       return res.text().then(function(){ throw new Error('حصلت مشكلة في الإرسال (' + res.status + '). جرب تاني.'); });
     }).catch(function(e){
+      sending = false;
       showErr(e && e.message ? e.message : 'حصلت مشكلة في الإرسال. جرب تاني.');
-      btn.disabled = false;
-      btn.textContent = 'ابعت المشاركة';
+      gateUI();
     });
   });
 
