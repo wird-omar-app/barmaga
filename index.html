@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b16">
 <link rel="icon" href="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
-<meta name="description" content="برمجة من الصفر · قناة برمجة في دقيقة · مسابقة الحلقة: الدخول مجاني وجايزة ٢٠ جنيه لأول إجابة صح">
+<meta name="description" content="برمجة من الصفر · قناة برمجة في دقيقة · مسابقة الحلقة خلصت من غير مشاركات، وابدأ كورس بايثون من الصفر مجانًا">
 <title>برمجة من الصفر | برمجة في دقيقة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,44 +48,21 @@
   @keyframes shimmer{0%,65%{background-position:120% center}100%{background-position:-120% center}}
   .desc{margin:10px auto 0;max-width:460px;color:var(--dim);font-size:15px}
 
-  .rules{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 14px}
-  .rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;
-    font-size:13.5px;font-weight:700;color:#eef2ff;display:flex;align-items:center;gap:8px;min-height:64px}
-  .rule .e{font-size:17px;line-height:1}
-
   .cta{display:block;text-align:center;text-decoration:none;border-radius:16px;padding:16px 18px;font-size:17px;font-weight:800;
     color:#12100a;background:linear-gradient(180deg,#ffe58a,#e2a92b 60%,#c8891a);border:2px solid #fff3c4;
-    box-shadow:0 10px 28px rgba(226,169,43,.25)}
+    box-shadow:0 10px 28px rgba(226,169,43,.25);margin:14px 0 0}
   .cta:active{transform:translateY(1px)}
 
   .card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
     border:1px solid var(--line);border-radius:20px;padding:15px;margin:14px 0 0}
   h2{font-size:17px;font-weight:800;margin:0 0 4px}
-  .hint{margin:0 0 11px;color:var(--dim);font-size:12.5px;line-height:1.75}
-  .opt{display:flex;align-items:flex-start;gap:10px;position:relative;background:rgba(255,255,255,.03);
-    border:1.5px solid rgba(197,155,72,.2);border-radius:14px;padding:13px;margin-bottom:8px;cursor:pointer;
-    font-size:14.5px;font-weight:700;line-height:1.6;transition:border-color .15s,background .15s}
-  .opt input{position:absolute;opacity:0;pointer-events:none}
-  .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid rgba(197,155,72,.5);margin-top:2px;position:relative}
-  .opt:has(input:checked){border-color:var(--gold);background:rgba(216,179,99,.12);box-shadow:0 0 0 1px rgba(216,179,99,.4),0 0 22px rgba(216,179,99,.18)}
-  .opt:has(input:checked) .dot{border-color:var(--gold)}
-  .opt:has(input:checked) .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:linear-gradient(135deg,#ffe58a,#c8891a)}
-  .lbl{display:block;font-size:13px;font-weight:700;margin:11px 0 5px;color:#e7ecff}
-  .lbl:first-of-type{margin-top:2px}
-  input[type=text],input[type=tel]{width:100%;padding:14px;border-radius:13px;font-size:16px;font-family:inherit;
-    background:rgba(8,12,26,.9);border:1.5px solid rgba(197,155,72,.25);color:var(--txt);outline:none;transition:border-color .15s,box-shadow .15s}
-  input::placeholder{color:#6f7a92}
-  input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,179,99,.16)}
-  .send{width:100%;border:0;border-radius:16px;padding:17px 18px;font-family:inherit;font-size:17px;font-weight:800;color:#12100a;cursor:pointer;
-    background:linear-gradient(180deg,#ffe58a,#e2a92b 60%,#c8891a);box-shadow:0 10px 28px rgba(226,169,43,.25);margin-top:4px}
-  .send:disabled{opacity:.6;cursor:default}
-  .err{min-height:20px;margin:9px 2px 0;font-size:13.5px;font-weight:700;color:#ff9d9d;text-align:center}
-  .note{color:var(--dim);font-size:11.5px;text-align:center;margin:14px 0 0;line-height:1.9}
-  .done{text-align:center;padding:20px 6px}
-  .done .big{font-size:42px;line-height:1;margin-bottom:6px}
-  .pill{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:rgba(34,197,94,.15);
-    border:1px solid rgba(34,197,94,.4);color:#bdf7cf;font-size:12.5px;font-weight:700}
-  .hidden{display:none!important}
+
+  .closed{text-align:center;padding:22px 16px}
+  .closed .big{font-size:40px;line-height:1;margin-bottom:8px}
+  .closed p{margin:8px 0 0;color:var(--dim);font-size:13.5px;line-height:1.9}
+  .closed p b{color:#e7ecff}
+
+  .note{color:var(--dim);font-size:12.5px;text-align:center;margin:12px 0 0;line-height:1.9}
   footer{text-align:center;color:#8d98ad;font-size:12.5px;padding:22px 14px 10px}
   footer b{color:var(--gold)}
   @media (prefers-reduced-motion: reduce){ .gold{animation:none!important} }
@@ -94,25 +71,6 @@
   #matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
   .poster,main{position:relative;z-index:1}
   @media (prefers-reduced-motion: reduce){ #matrix{opacity:.35} }
-  .qlock{text-align:center;padding:10px 4px 4px}
-  .qbig{font-size:30px;line-height:1}
-  .qlock b{display:block;margin-top:6px;font-size:15px}
-  .qcd{font-variant-numeric:tabular-nums;font-size:24px;font-weight:800;color:var(--gold,#f5c451);letter-spacing:1px;margin-top:4px}
-
-  /* ---- question code block ---- */
-  .code{direction:ltr;text-align:left;background:rgba(255,255,255,.05);border:1px solid var(--line);
-    border-radius:14px;padding:12px 14px;margin:2px 0 14px;overflow-x:auto;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace}
-  .code .cl{display:flex;gap:12px;align-items:baseline;line-height:1.95}
-  .code .ln{flex:0 0 auto;min-width:12px;text-align:right;color:rgba(169,180,201,.75);font-size:12.5px;
-    user-select:none;-webkit-user-select:none}
-  .code code{font:inherit;font-size:13.5px;color:#e9eefc;white-space:pre}
-  .opt .txt bdi{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;
-    direction:ltr;unicode-bidi:isolate;font-size:.92em;color:#e9eefc}
-  .reason{color:#dbe6ff;font-size:13px;line-height:1.9;background:rgba(255,255,255,.05);
-    border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:10px 0 0;text-align:right}
-  .reason bdi{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;
-    direction:ltr;unicode-bidi:isolate;font-size:.95em;color:#fff0b8}
 </style>
 </head>
 <body>
@@ -127,280 +85,18 @@
     <p class="desc">مسار كامل من أول سطر كود لحد أول مشروع، بالعربي المصري وبساطة من غير تعقيد.</p>
   </header>
 
-  <section class="rules">
-    <div class="rule"><span class="e">🎟️</span> الدخول مجاني</div>
-    <div class="rule"><span class="e">🏆</span> جايزة ٢٠ جنيه لأول إجابة صح</div>
-    <div class="rule"><span class="e">📱</span> الجايزة بتوصل على واتساب</div>
-    <div class="rule"><span class="e">1️⃣</span> إجابة واحدة لكل تلفون</div>
+  <section class="card closed">
+    <div class="big">🏁</div>
+    <h2>المسابقة خلصت</h2>
+    <p>شكرًا لكل اللي حضر لايف <b>«برمجة من الصفر»</b>. باب المشاركة في مسابقة الحلقة قفل خلاص، ومفيش مشاركات وصلت المرة دي.</p>
+    <p>ومحدش بعت بيانات، فمفيش أي اسم أو رقم واتساب محفوظ عندنا ولا محتاج حد يمسحه.</p>
   </section>
 
-  <a class="cta" href="#enter">شارك في مسابقة الحلقة ←</a>
+  <a class="cta" href="https://wird-omar-app.github.io/barmaga-minute/">ابدأ الكورس من أول درس ←</a>
+  <p class="note">الكورس مجاني: درس ورا درس، وفي كل درس بتكتب كود بإيدك وتشوف النتيجة.</p>
 
-  <form id="f" novalidate>
-    <section class="card" id="enter">
-      <h2>السؤال</h2>
-      <div id="qbody">
-        <p class="hint">السؤال اللي بيتعرض في اللايف والفيديو. اختار إجابة واحدة بس.</p>
-
-        <div class="code" dir="ltr">
-          <div class="cl"><span class="ln">1</span><code>prices = [10, 20, 30]</code></div>
-          <div class="cl"><span class="ln">2</span><code>total = 0</code></div>
-          <div class="cl"><span class="ln">3</span><code>for p in prices:</code></div>
-          <div class="cl"><span class="ln">4</span><code>    total = p</code></div>
-          <div class="cl"><span class="ln">5</span><code>print(total)</code></div>
-        </div>
-
-        <label class="opt">
-          <input type="radio" name="answer" value="1">
-          <span class="dot"></span>
-          <span class="txt">أ) سطر ٢: لازم <bdi>total = 1</bdi></span>
-        </label>
-        <label class="opt">
-          <input type="radio" name="answer" value="2">
-          <span class="dot"></span>
-          <span class="txt">ب) سطر ٤: لازم <bdi>total = p + 1</bdi></span>
-        </label>
-        <label class="opt">
-          <input type="radio" name="answer" value="3">
-          <span class="dot"></span>
-          <span class="txt">ج) سطر ٣: لازم <bdi>for p in range(prices)</bdi></span>
-        </label>
-        <label class="opt">
-          <input type="radio" name="answer" value="4">
-          <span class="dot"></span>
-          <span class="txt">د) سطر ٥: لازم <bdi>print(prices)</bdi></span>
-        </label>
-        <label class="opt">
-          <input type="radio" name="answer" value="5">
-          <span class="dot"></span>
-          <span class="txt">هـ) مفيش خطأ، الكود شغال صح</span>
-        </label>
-        <label class="opt">
-          <input type="radio" name="answer" value="6">
-          <span class="dot"></span>
-          <span class="txt">و) غير ذلك</span>
-        </label>
-      </div>
-      <div id="qlock" class="qlock hidden">
-        <div class="qbig">🔒</div>
-        <b>السؤال بيتفتح الساعة ٩ بالليل، والمشاركات بتقفل الساعة ١٠:٣٠ بالليل</b>
-        <div class="qcd" id="qcd">--:--:--</div>
-        <p class="hint" style="margin:6px 0 0">اكتب اسمك ورقمك دلوقتي، والسؤال هيظهر هنا في معاده.</p>
-      </div>
-      <div id="qclosed" class="qlock hidden">
-        <div class="qbig">⏰</div>
-        <b>المشاركات قفلت الساعة ١٠:٣٠ بالليل</b>
-        <p class="hint" style="margin:6px 0 0">شكرًا لكل اللي شارك. أول إجابة صح هنعلنها على القناة، وهنكلم الكسبان على واتساب.</p>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>بياناتك</h2>
-      <p class="hint">اكتب بياناتك صح، عشان لو كسبت نوصلك على واتساب.</p>
-      <div class="privacy" style="display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid rgba(197,155,72,.2);border-radius:14px;padding:10px 12px;margin:0 0 12px;color:#c9d3e6;font-size:12px;line-height:1.9">
-        <span style="flex:0 0 auto;font-size:14px;line-height:1.5">&#128274;</span>
-        بياناتك بتتحفظ عندنا وبس: الاسم والرقم بنستخدمهم عشان نكلم الكسبان على واتساب، ومحدش بيشوفهم غير عمر. مش بننشرهم ولا بنبعتهم لأي حد، وبنمسحهم بعد ما نكلم الكسبان، وعلى الأكثر لحد ١٨ ديسمبر.
-      </div>
-      <label class="lbl" for="name">الاسم</label>
-      <input id="name" name="name" type="text" autocomplete="name" placeholder="اسمك" required>
-      <label class="lbl" for="wa">رقم الواتساب</label>
-      <input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
-    </section>
-
-    <section class="card" style="padding:13px 15px">
-      <p class="hint" style="margin:0">
-        <b style="color:#e7ecff">إزاي نختار الكسبان:</b>
-        أول إجابة صح بالساعة بتاعة السيرفر هي اللي تكسب، والمشاركات بتقفل الساعة ١٠:٣٠ بالليل.
-      </p>
-    </section>
-
-    <button class="send" id="send" type="submit">ابعت المشاركة</button>
-    <p class="err" id="err"></p>
-  </form>
-
-  <section class="card done hidden" id="done">
-    <div class="big" id="doneIcon">✅</div>
-    <h2 id="doneTitle">وصلت مشاركتك</h2>
-    <p id="doneName" style="color:var(--dim);font-size:14px;margin:6px 0"></p>
-    <p id="doneAnswer" style="color:#e7ecff;font-size:14px;margin:6px 0"></p>
-    <p id="doneNote" style="color:var(--dim);font-size:14px;margin:6px 0">لو انت أول إجابة صح، هنكلمك على واتساب.</p>
-    <div class="pill">إجابة واحدة لكل تلفون</div>
-  </section>
-
-  <p class="note">بترسل بياناتك عشان نقدر نوصلك لو كسبت. مفيش حاجة بتظهر لحد تاني.</p>
   <footer>برمجة من الصفر · صنع بواسطة <b>Omar Hani Ali</b> · جميع الحقوق محفوظة © 2026</footer>
 </main>
-
-<script>
-(function(){
-  var SUPABASE_URL = 'https://qvsyozhqpjgipdcqisux.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_3okM1ch1JHBpsKQvcvmyfg_17QofuZS';
-  var form = document.getElementById('f');
-  var errEl = document.getElementById('err');
-  var btn = document.getElementById('send');
-  var doneEl = document.getElementById('done');
-
-  function showErr(msg){ errEl.textContent = msg; }
-
-  // السؤال بيتفتح الساعة ٩ بالليل بتوقيت القاهرة (19:00 UTC) ويقفل الساعة ١٠:٣٠ بالليل (20:30 UTC)
-  var OPEN_AT = Date.parse('2026-12-11T19:00:00Z');
-  var CLOSE_AT = Date.parse('2026-12-11T20:30:00Z');
-  var qbody = document.getElementById('qbody');
-  var qlock = document.getElementById('qlock');
-  var qclosed = document.getElementById('qclosed');
-  var qcd = document.getElementById('qcd');
-  var gateTimer = null;
-  var sending = false;
-
-  function gateState(nowMs){
-    if (nowMs < OPEN_AT) return 'before';
-    if (nowMs < CLOSE_AT) return 'open';
-    return 'closed';
-  }
-  function pad2(n){ return (n < 10 ? '0' : '') + n; }
-
-  function gateUI(){
-    var st = gateState(Date.now());
-    qbody.classList.toggle('hidden', st === 'before');
-    qlock.classList.toggle('hidden', st !== 'before');
-    if (qclosed) qclosed.classList.toggle('hidden', st !== 'closed');
-    if (st === 'before'){
-      if (!sending){ btn.disabled = true; btn.textContent = 'السؤال لسه مفتحش'; }
-      var left = Math.max(0, OPEN_AT - Date.now());
-      if (qcd) qcd.textContent = pad2(Math.floor(left/3600000)) + ':' + pad2(Math.floor(left%3600000/60000)) + ':' + pad2(Math.floor(left%60000/1000));
-    } else if (st === 'open'){
-      if (!sending && btn.disabled){ btn.disabled = false; btn.textContent = 'ابعت المشاركة'; }
-    } else if (!sending){
-      btn.disabled = true;
-      btn.textContent = 'المشاركات قفلت';
-    }
-    return st;
-  }
-  function startGate(){
-    gateUI();
-    if (gateTimer) return;
-    gateTimer = setInterval(function(){
-      if (gateUI() === 'closed' && gateTimer){ clearInterval(gateTimer); gateTimer = null; }
-    }, 1000);
-  }
-
-  var LABELS = {
-    1: 'أ) سطر ٢: لازم total = 1',
-    2: 'ب) سطر ٤: لازم total = p + 1',
-    3: 'ج) سطر ٣: لازم for p in range(prices)',
-    4: 'د) سطر ٥: لازم print(prices)',
-    5: 'هـ) مفيش خطأ، الكود شغال صح',
-    6: 'و) غير ذلك'
-  };
-  var KEY = 'barmaga_entry_v1';
-
-  function remember(obj){
-    try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch(e){}
-  }
-  function recall(){
-    try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return null;
-      var v = JSON.parse(raw);
-      return (v && v.phone) ? v : null;
-    } catch(e){ return null; }
-  }
-
-  function showDone(name, phone, answer, again){
-    form.classList.add('hidden');
-    errEl.textContent = '';
-    document.getElementById('doneIcon').textContent = again ? '🖐️' : '✅';
-    document.getElementById('doneTitle').textContent = again ? 'انت جاوبت خلاص' : 'وصلت مشاركتك';
-    document.getElementById('doneName').textContent = name ? (name + (phone ? ' · 0' + phone.slice(2) : '')) : '';
-    var ansEl = document.getElementById('doneAnswer');
-    if (answer && LABELS[answer]) { ansEl.textContent = 'إجابتك: ' + LABELS[answer]; }
-    else { ansEl.textContent = ''; }
-    document.getElementById('doneNote').textContent = again
-      ? 'الرقم ده سجّل إجابة قبل كده، ومسموح بإجابة واحدة لكل تلفون.'
-      : 'لو انت أول إجابة صح، هنكلمك على واتساب.';
-    doneEl.classList.remove('hidden');
-    doneEl.scrollIntoView({behavior:'smooth', block:'center'});
-  }
-
-  // رقم واحد لكل تلفون: بنحوّل أي شكل لنفس الصيغة (20 + 10 أرقام)
-  function normPhone(raw){
-    var s = String(raw || '');
-    var map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
-               '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
-    s = s.replace(/[٠-٩۰-۹]/g, function(d){ return map[d]; });
-    s = s.replace(/\D/g, '');
-    if (s.indexOf('0020') === 0) s = s.slice(2);            // 0020 1xxxxxxxxx
-    if (s.indexOf('20') === 0 && s.length === 12) return s;  // already 20 1xxxxxxxxx
-    if (s.length === 11 && s.indexOf('01') === 0) return '20' + s.slice(1); // 01xxxxxxxxx
-    if (s.length === 10 && s.charAt(0) === '1') return '20' + s;            // 1xxxxxxxxx
-    return s;
-  }
-
-  form.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    showErr('');
-
-    var st = gateUI();
-    if (st === 'before') { showErr('السؤال لسه مفتحش، بيظهر الساعة ٩ بالليل.'); return; }
-    if (st === 'closed') { showErr('المشاركات قفلت الساعة ١٠:٣٠ بالليل.'); return; }
-
-    var name = (document.getElementById('name').value || '').trim();
-    var phone = normPhone(document.getElementById('wa').value);
-    var picked = form.querySelector('input[name="answer"]:checked');
-
-    if (name.length < 2) { showErr('اكتب اسمك'); document.getElementById('name').focus(); return; }
-    if (!/^201[0125]\d{8}$/.test(phone)) { showErr('رقم الواتساب لازم يكون رقم مصري صحيح (01xxxxxxxxx)'); document.getElementById('wa').focus(); return; }
-    if (!picked) { showErr('اختار إجابة من الستة'); return; }
-
-    sending = true;
-    btn.disabled = true;
-    btn.textContent = 'بنبعت...';
-
-    fetch(SUPABASE_URL + '/rest/v1/premiere_entries', {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({ name: name, whatsapp: phone, answer: parseInt(picked.value, 10) })
-    }).then(function(res){
-      sending = false;
-      if (res.status === 201 || res.status === 204) {
-        /* الإرسال نجح خلاص. بعض متصفحات الانبوكس بترمي على localStorage أو على
-           scrollIntoView بعد النجاح، وكانت بتعرض رسالة إنجليزي وتخلي الطالب يبعت
-           تاني وياخد 409 وهو مسجل أصلاً. بنقفل الفورم ونعرض التأكيد بأي طريقة. */
-        try {
-          remember({ name: name, phone: phone, answer: parseInt(picked.value, 10), at: new Date().toISOString() });
-          showDone(name, phone, parseInt(picked.value, 10), false);
-        } catch (e) {
-          try { form.classList.add('hidden'); } catch (e2) {}
-          try { doneEl.classList.remove('hidden'); } catch (e3) {}
-        }
-        return;
-      }
-      if (res.status === 409) {
-        var prev = recall();
-        if (!prev || prev.phone !== phone) remember({ name: name, phone: phone, answer: null, at: new Date().toISOString() });
-        showDone(name, phone, (prev && prev.phone === phone) ? prev.answer : null, true);
-        return;
-      }
-      return res.text().then(function(){ throw new Error('حصلت مشكلة في الإرسال (' + res.status + '). جرب تاني.'); });
-    }).catch(function(e){
-      sending = false;
-      showErr(e && e.message ? e.message : 'حصلت مشكلة في الإرسال. جرب تاني.');
-      gateUI();
-    });
-  });
-
-  startGate();
-
-  // لو جاوب من نفس الجهاز قبل كده: نعرضله حالته بدل الفورم
-  var prevEntry = recall();
-  if (prevEntry) showDone(prevEntry.name, prevEntry.phone, prevEntry.answer, true);
-})();
-</script>
 
 <script>
 (function(){
